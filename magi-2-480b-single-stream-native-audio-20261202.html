@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>480B Parameters, 28B Active: MAGI-2 Officially Launches with Single-Stream Native Audio and Lip-Sync</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1e293b; line-height: 1.7; max-width: 780px; margin: 40px auto; padding: 0 20px; }
+    h1 { font-size: 2rem; line-height: 1.25; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; }
+    .subtitle { font-style: italic; color: #475569; font-size: 1.1rem; }
+    h3 { margin-top: 28px; color: #0f172a; }
+    img { max-width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 8px; margin: 16px 0; }
+    a { color: #2563eb; }
+    .about { background: #f8fafc; border-left: 4px solid #2563eb; padding: 12px 16px; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <h1>480B Parameters, 28B Active: MAGI-2 Officially Launches with Single-Stream Native Audio and Lip-Sync</h1>
+  <p class="subtitle">Dialogue, foley, ambient sound and music are generated in the same pass as the picture, eliminating the separate audio step that has long limited AI video.</p>
+
+  <p><strong>ONLINE, November 24, 2026</strong> — MAGI-2, a 480-billion-parameter audio-video generation model with single-stream native audio and lip-sync, has officially launched. Users can now access and run the model directly online in the browser through <a href="https://magiai.org/">Magi AI</a> with no local GPU required. MAGI-2 generates 4 to 30 seconds of native 1080p video at 25 frames per second, with lip-synced dialogue, physical foley, ambient soundscapes and score produced together with the image.</p>
+
+  <h3>One Transformer for Picture and Sound</h3>
+  <p>Most AI video systems treat audio as a separate post-production step: a silent clip is generated first, and a second model attempts to add matching sound. This handoff often introduces timing drift, with dialogue lagging behind lip movement and impact sounds landing late.</p>
+  <p>MAGI-2 removes that handoff. According to Magi AI, the model processes video frames and audio tokens jointly inside a single Transformer, so sound is generated in sync with the action that produces it. The approach builds on MAGI-2 Preview, an open-weights unified audio-video model published on its <a href="https://huggingface.co/sand-ai/MAGI-2-preview">Hugging Face model page</a> under the Apache 2.0 license, which generates sound alongside video frames.</p>
+
+  <h3>Four Layers of Native Audio</h3>
+  <p>MAGI-2 produces four categories of sound in a single generation:</p>
+  <ul>
+    <li><strong>Dialogue with lip-sync.</strong> Spoken lines enclosed in quotation marks are delivered with aligned lip movement and room acoustics. Magi AI highlights the model's ability to capture micro-expressions, eye-line shifts and natural body mechanics alongside spoken phonemes.</li>
+    <li><strong>Foley.</strong> Physical sounds such as footsteps, a cup set on a table or a door latch are tied to the on-screen motion that causes them.</li>
+    <li><strong>Ambience.</strong> Room tone and environmental sound, from distant traffic to rain on a window, establish location and depth.</li>
+    <li><strong>Score.</strong> Music can be described by mood, instrumentation and timing, and cued to on-screen moments.</li>
+  </ul>
+
+  <h3>Creative Controls for Sound</h3>
+  <p>Native audio is enabled by default and can be switched off for silent B-roll at the same per-second rate. In Omni-Reference mode, creators can provide up to 5 audio clips (MP3/WAV, 2–30 seconds combined) to carry a voice timbre or recurring sound cue into new scenes, alongside up to 10 images and 5 videos. Timestamps or story beats in a prompt can be used to suggest cuts within a single 30-second generation, allowing dialogue and sound cues to be placed beat by beat.</p>
+
+  <h3>Built on a 480B Sparse Backbone</h3>
+  <p>MAGI-2 uses a Multi-Head Latent Mixture-of-Experts architecture with approximately 480 billion total parameters and about 28 billion active per token, trained on roughly 4 trillion tokens, according to Magi AI's release notes. The model supports six aspect ratios, numeric seed locking, and three creation modes: Text-to-Video, Start/End Frames and Omni-Reference.</p>
+
+  <h3>Independent Ranking</h3>
+  <img src="https://jpcdn.it/img/4fa6d3dbe9683d454d96beee195f68dd.png" alt="Artificial Analysis MAGI-2 Leaderboard" />
+  <p>On Artificial Analysis' AA-Video-I2V v2.1 leaderboard, which evaluates image-to-video generation with audio through blind human preference votes, MAGI-2 currently ranks first with an Elo score of 1163, ahead of Dreamina Seedance 2.5 at 1158. Magi AI attributes part of the flagship's improvement over its preview to better lip-sync accuracy.</p>
+
+  <h3>Use Cases</h3>
+  <ul>
+    <li>Short films and narrative scenes that rely on dialogue and room tone.</li>
+    <li>Product commercials where pours, clicks and textures should be heard as well as seen.</li>
+    <li>Animated storyboards and previs with temp dialogue and sound.</li>
+    <li>Social video that needs voice and atmosphere without a separate sound pass.</li>
+  </ul>
+
+  <h3>Availability</h3>
+  <p>MAGI-2 is available now in the browser on Magi AI, with no GPU setup required. Synchronized audio and reference files carry no additional surcharge, generation is billed per second with the quote shown before submission, and the listed cost is a fraction of comparable top-tier models. New users receive 50 free credits upon sign-up and can claim up to 100 additional credits each week through check-ins.</p>
+
+  <div class="about">
+    <strong>About Magi AI:</strong> Magi AI is an online creative workspace for AI video and image generation, offering browser access to MAGI-2, MAGI-2 Preview and MAGI-1 alongside image models including Seedream 5.5.
+  </div>
+</body>
+</html>

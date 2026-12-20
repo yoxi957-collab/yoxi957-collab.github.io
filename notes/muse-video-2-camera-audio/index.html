@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How to Direct Camera Motion and Audio Cues in Muse Video 2</title>
+<style>
+  :root { color-scheme: light; --bg: #faf9f6; --fg: #18181b; --muted: #52525b; --border: #e4e4e7; --accent: #b45309; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.72; margin: 0; padding: 36px 20px 64px; }
+  main { max-width: 780px; margin: 0 auto; }
+  h1 { font-size: 2.1rem; line-height: 1.2; margin-bottom: 12px; }
+  h2 { font-size: 1.45rem; margin-top: 2.2rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  h3 { font-size: 1.12rem; margin-top: 1.4rem; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 24px; }
+  a { color: var(--accent); text-decoration: underline; }
+  pre { background: #18181b; color: #f4f4f5; padding: 16px; border-radius: 10px; overflow-x: auto; font-size: 0.88rem; }
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.94rem; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+  th { background: #f4f4f5; }
+  blockquote { border-left: 3px solid var(--accent); margin: 16px 0; padding: 4px 16px; color: var(--muted); }
+  figure { margin: 22px 0; }
+</style>
+</head>
+<body>
+<main>
+<div class="meta">Daniel Okonkwo · Senior ML Engineer · 2026-12-19</div>
+<h1>How to Direct Camera Motion and Audio Cues in Muse Video 2</h1>
+<figure><img src="cover.jpg" alt="Muse Video 2 Cover" style="max-width:100%;border-radius:12px;" /></figure>
+<p><strong>TLDR</strong>: Separating subject motion, camera trajectory, and sound cues into explicit layers gives Muse Video 2 predictable 4–30 second 720p results without fighting contradictory prompt instructions.</p>
+<h2>Structuring Prompts Before Clicking Generate</h2>
+<p>The most reliable way to steer a 4-to-30-second clip is to fix the subject first, name one camera verb second, and attach an audio cue last—because overloading a single sentence with three camera moves causes mid-clip drift.</p>
+<p>Many creators treat multimodal video generators like static image tools, stacking twenty aesthetic adjectives while ignoring temporal pacing. On longer 20-to-30-second sequences, vague pacing instructions force the sampler to invent cuts or wobble the lens midway through the shot.</p>
+<h2>Key Takeaways</h2>
+<ul>
+<li><strong>One Camera Move per Beat</strong>: Specify a single clean trajectory (slow push-in, lateral dolly, or locked tripod) per 8-second segment.</li>
+<li><strong>Native Audio Anchoring</strong>: Mention concrete sound sources (rain on metal, footsteps on gravel, calm studio narration) rather than abstract mood labels.</li>
+<li><strong>720p Motion Fidelity</strong>: Keeping generation at 720p maintains responsive turnaround while testing framing across 16:9, 9:16, or 21:9.</li>
+<li><strong>Prompt Budget</strong>: Up to 8,000 characters are accepted, though concise 40–90 word shot briefs consistently outperform bloated paragraphs.</li>
+</ul>
+<h2>Camera and Framing Quick Reference</h2>
+<table><thead><tr>
+<th>Shot Parameter</th>
+<th>Recommended Prompt Pattern</th>
+<th>Common Failure Mode</th>
+</tr></thead><tbody>
+<tr><td><strong>Camera Trajectory</strong></td><td>Single verb (<code>slow dolly left</code>, <code>steady tracking shot</code>)</td><td>Combining zoom + orbit + whip pan in one clip</td></tr>
+<tr><td><strong>Clip Duration</strong></td><td>Start with 4s–8s scouts before 20s–30s renders</td><td>Rendering 30s before locking composition</td></tr>
+<tr><td><strong>Lighting Lock</strong></td><td>Anchor one physical key source (<code>golden side rim light</code>)</td><td>Shifting day-to-night cues without cut structure</td></tr>
+<tr><td><strong>Audio Direction</strong></td><td>Name surface + distance (<code>close voice, distant traffic</code>)</td><td>Conflicting music + silent-room instructions</td></tr>
+</tbody></table>
+<figure><img src="muse_model.png" alt="Muse Video 2 Model Workspace" style="max-width:100%;border-radius:12px;" /></figure>
+<p><em>Source: <a href="https://musevideo-2.art/models/muse-video-2" target="_blank" rel="noopener">Muse Video 2 AI Video Generator</a></em></p>
+<h2>A Four-Step Shot Direction Workflow</h2>
+<ol>
+<li>1. <strong>Scout the Base Beat (4–8 Seconds)</strong>: Write one subject action and one camera move before uploading extra reference assets.</li>
+<li>2. <strong>Verify Aspect Ratio Early</strong>: Lock 9:16 for vertical reels or 21:9 for cinematic banners from the first draft so reframing does not crop limbs later.</li>
+<li>3. <strong>Add Reference Anchors Incrementally</strong>: Introduce character and prop stills once motion timing holds steady; detailed specification boundaries can be cross-checked against <a href="https://ai.meta.com/research/" target="_blank" rel="noopener">AI at Meta Research</a> updates on multimodal generation.</li>
+<li>4. <strong>Extend to 15–30 Seconds</strong>: Only move up to longer durations after the opening 4-second beat holds facial structure and horizon stability.</li>
+</ol>
+<pre><code>
+[4s Composition Scout] ──&gt; [Lock Aspect &amp; Camera Verb] ──&gt; [Attach Refs] ──&gt; [15-30s Final Pass]
+</code></pre>
+<h2>Where Multimodal Prompting Still Breaks Down</h2>
+<p>Even with clean shot notes, rapid hand-object interactions—such as fingers typing or pouring liquid at close range—can introduce frame jitter past the 12-second mark. In addition, native 720p output means fine typography on background signs should be kept large or added in compositing afterward, and exact cross-checkpoint consistency benchmarks remain unverified — no public number yet.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Why does a 30-second prompt sometimes cut to a different angle?</h3>
+<p>Packing multiple scene changes into one paragraph signals an implicit cut to the model. Keep one continuous location and one camera verb if you want an unbroken take.</p>
+<h3>Should audio cues be written in a separate section?</h3>
+<p>Yes. Placing a short <code>Audio:</code> line at the end of your shot brief keeps visual descriptors clean while guiding synchronized foley and ambience.</p>
+<h3>Can I mix 21:9 widescreen with portrait reference images?</h3>
+<p>You can, though matching your reference image orientation closer to your target aspect ratio reduces unexpected background fill.</p>
+<h3>What prompt length works best in practice?</h3>
+<p>Even though the input box allows up to 8,000 characters, 2 to 4 clear sentences describing subject, action, lighting, and lens movement give the cleanest motion.</p>
+<p><em>Author: Daniel Okonkwo — Daniel writes about inference pipelines, multimodal conditioning, and practical constraints for video creators.</em></p>
+</main>
+</body>
+</html>

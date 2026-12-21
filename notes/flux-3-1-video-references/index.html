@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Direct 8-Reference AI Videos With Native Synced Audio on Flux 3.1 Video</title>
+<meta name="description" content="A step-by-step multimodal workflow for directing 5-to-20 second 1080p clips using up to eight image, video, and audio references with native sound.">
+<style>
+:root { color-scheme: light; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; line-height: 1.72; color: #18181b; background: #fafaf9; margin: 0; padding: 32px 16px; }
+main { max-width: 780px; margin: 0 auto; background: #ffffff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 40px 44px; box-shadow: 0 2px 14px rgba(0,0,0,0.04); }
+.byline { font-size: 0.9rem; color: #57534e; margin-bottom: 18px; }
+h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 14px; color: #09090b; letter-spacing: -0.02em; }
+.cover { width: 100%; height: auto; border-radius: 14px; display: block; margin: 18px 0 22px; }
+.tldr { font-size: 1.15rem; line-height: 1.55; color: #3f3f46; background: #f5f5f4; border-left: 4px solid #18181b; padding: 14px 18px; border-radius: 8px; margin: 0 0 26px; }
+h2 { font-size: 1.42rem; margin-top: 32px; margin-bottom: 12px; color: #18181b; border-bottom: 1px solid #e7e5e4; padding-bottom: 6px; }
+h3 { font-size: 1.12rem; margin-top: 22px; margin-bottom: 8px; color: #27272a; }
+p { margin: 0 0 15px; }
+ul, ol { margin: 0 0 18px; padding-left: 22px; }
+li { margin-bottom: 7px; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.94rem; }
+th, td { border: 1px solid #e4e4e7; padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: #f4f4f5; font-weight: 600; }
+pre { background: #18181b; color: #f4f4f5; padding: 16px 18px; border-radius: 10px; overflow-x: auto; font-size: 0.86rem; line-height: 1.5; margin: 18px 0; }
+blockquote { margin: 18px 0; padding: 12px 18px; background: #f4f4f5; border-left: 4px solid #52525b; border-radius: 6px; color: #27272a; }
+figure { margin: 22px 0; }
+figure img { width: 100%; height: auto; border-radius: 10px; border: 1px solid #e4e4e7; display: block; }
+figcaption { font-size: 0.86rem; color: #52525b; margin-top: 8px; }
+a { color: #1d4ed8; text-decoration: underline; }
+hr { border: 0; border-top: 1px solid #e4e4e7; margin: 28px 0; }
+.bio { margin-top: 34px; padding-top: 18px; border-top: 1px solid #e4e4e7; font-size: 0.92rem; color: #52525b; }
+@media (max-width: 640px) { main { padding: 24px 20px; } h1 { font-size: 1.55rem; } }
+</style>
+</head>
+<body>
+<main>
+<article>
+<h1>How to Direct 8-Reference AI Videos With Native Synced Audio on Flux 3.1 Video</h1>
+<div class="byline">Daniel Okonkwo · Studio Workflow Lead &middot; 2026-12-21</div>
+<img class="cover" src="cover.jpg" alt="How to Direct 8-Reference AI Videos With Native Synced Audio on Flux 3.1 Video editorial cover">
+<div class="tldr"><strong>TLDR:</strong> A step-by-step multimodal workflow for directing 5-to-20 second 1080p clips using up to eight image, video, and audio references with native sound.</div>
+
+<p>To lock character wardrobe, camera rhythm, and room tone in a single AI video pass, stop writing longer adjectives and start assigning explicit reference tracks before you hit generate.</p>
+<p>If you have ever prompted a product demo or narrative shot from text alone, you already know where it breaks: the jacket shifts color on cut two, the pan speed drifts, and post-production foley never quite lands on frame. Using <a href="https://flux3-1.org/models/flux-3-1-video" target="_blank" rel="noopener">Flux 3.1 Video</a> lets you pair text prompts or start frames with up to eight multimodal references inside a 5-to-20 second 720p or 1080p clip.</p>
+
+<figure>
+<img src="screen-1.png" alt="Artificial Analysis Video Leaderboard">
+<figcaption><em>Source: <a href="https://artificialanalysis.ai/video/leaderboard/text-to-video" target="_blank" rel="noopener">Artificial Analysis Video Leaderboard</a></em></figcaption>
+</figure>
+
+<hr>
+<h2>What Can You Feed Into an 8-Reference Video Shot?</h2>
+<p>Instead of cramming every visual rule into a paragraph, you split direction into three clean asset buckets. Images define identity and props, short video clips dictate camera choreography, and audio files set pacing or vocal tone.</p>
+<ul>
+<li><strong>Image Tracks (up to 8 images)</strong>: Lock product labels, character turnarounds, lighting moodboards, and set dressing.</li>
+<li><strong>Motion Clips (up to 3 videos, 10s max each)</strong>: Transfer real handheld drift, crane reveals, or actor blocking without guessing motion tokens.</li>
+<li><strong>Audio Stems (up to 2 tracks, 15s max each)</strong>: Anchor dialogue cadence, ambient city rumble, or percussive beat timing directly into the render.</li>
+</ul>
+
+<hr>
+<h2>Step 1: Draft at 720p and 5 Seconds Before Scaling</h2>
+<p>Your first render should test motion physics, not final grain. Start with a 5-second duration at 720p so you can verify that your primary subject holds silhouette during movement and that the camera obeys your reference clip.</p>
+<p><em>Credit-saving habit:</em> Crop distracting background clutter out of your reference stills beforehand so the attention mechanism focuses strictly on the hero product or actor.</p>
+
+<hr>
+<h2>Step 2: Tag Each Reference With Clear Spatial Roles</h2>
+<p>When combining multiple assets, keep your prompt structured like a shot list rather than a novel. Tell the model which reference owns the foreground, which controls camera travel, and what sound belongs in the room.</p>
+<pre><code>Subject from @Image1 enters the rain-slicked alley from @Image2.
+Follow the slow push-in pacing from @Video1 over 10 seconds.
+Layer quiet rain ambience and crisp footsteps matching @Audio1.</code></pre>
+
+<figure>
+<img src="screen-2.png" alt="Flux 3.1 workspace interface">
+<figcaption><em>Source: <a href="https://flux3-1.org/models/flux-3-1-video" target="_blank" rel="noopener">Flux 3.1 Video Studio</a></em></figcaption>
+</figure>
+
+<hr>
+<h2>Where Multimodal Conditioning Falls Short, Honestly</h2>
+<p>No reference router solves conflicting instructions. If you upload three brightly lit studio photos alongside a dark neon motion clip without telling the prompt which lighting wins, the model blends them into muddy contrast.</p>
+<p>Keep reference inputs lean—three focused assets almost always beat eight contradictory ones—and reserve the 20-second 1080p pass for shots whose opening 5 seconds already passed visual review.</p>
+
+<hr>
+<h2>Got Any Questions Left?</h2>
+<h3>How long can a single Flux 3.1 Video clip run?</h3>
+<p>Clips run between 5 and 20 seconds at 720p or 1080p with native synchronized audio rendered alongside the video frames.</p>
+<h3>Can I mix images, video clips, and audio in one prompt?</h3>
+<p>Yes. You can combine up to eight total multimodal references across images, short video clips under 10 seconds, and audio files under 15 seconds.</p>
+
+<div class="bio">Daniel Okonkwo writes about inference systems, multimodal studio workflows, and practical production tradeoffs.</div>
+</article>
+</main>
+</body>
+</html>
